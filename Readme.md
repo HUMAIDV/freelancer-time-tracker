@@ -59,8 +59,8 @@ Freelancer-Time-Tracker/
 ### 1. Clone the Repository
 
 ```bash
-git clone <your-repository-url>
-cd Freelancer-Time-Tracker
+git clone https://github.com/HUMAIDV/freelancer-time-tracker.git
+cd freelancer-time-tracker
 ```
 
 ### 2. Backend Setup
@@ -74,7 +74,7 @@ Create a `.env` file inside the server directory:
 
 ```env
 PORT=5000
-MONGO_URI=your_mongodb_connection_string
+MONGODB_URI=your_mongodb_connection_string
 ```
 
 Add your required Kinde configuration variables to the `.env` file.
@@ -98,6 +98,11 @@ Create a `.env` file inside the client directory:
 
 ```env
 VITE_API_URL=http://localhost:5000
+
+VITE_KINDE_CLIENT_ID=your_kinde_client_id
+VITE_KINDE_DOMAIN=your_kinde_domain
+VITE_KINDE_REDIRECT_URL=http://localhost:5173
+VITE_KINDE_LOGOUT_URL=http://localhost:5173
 ```
 
 Start the frontend:
@@ -119,7 +124,7 @@ npm run dev
 
 ## Deployment
 
-- **Frontend:** Deployed on Vercel / Netlify.
+- **Frontend:** Deployed on Netlify.
 - **Backend:** Deployed on Render.
 - **Database:** MongoDB Atlas.
 
