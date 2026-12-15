@@ -118,10 +118,14 @@ const Projects = ({ fetchProjects, projectData, setProjectData }) => {
                     <td>{project?.client}</td>
                     <td><span className={`p-2 px-3 rounded-lg ${project?.status === "Completed" ? "bg-green-300" : "bg-yellow-200"}`}>{project?.status || "Pending"}</span></td>
                     <th>
-                      <div className='flex gap-5'>
+                      {project?.status === "Completed" ? (
+                        'NA'
+                      ):(
+                        <div className='flex gap-5'>
                         <button className="btn btn-sm" onClick={() => { setShowEdit(project) }}><FontAwesomeIcon icon={faPenToSquare} /></button>
                         <button className="btn btn-sm" onClick={() => { setShowDelete(project) }}><FontAwesomeIcon icon={faTrash} /></button>
-                      </div>
+                        </div>
+                      )}
                     </th>
                     <th>
                     </th>
