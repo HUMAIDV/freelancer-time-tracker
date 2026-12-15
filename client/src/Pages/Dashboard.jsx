@@ -1,10 +1,6 @@
 import React, { useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
-import Navbar from '../Components/Navbar';
-import Sidebar from '../Components/Sidebar';
 import ProjectTimeChart from '../Components/ProjectTimeChart';
 import axios from 'axios';
-import { faL } from '@fortawesome/free-solid-svg-icons';
 
 const Dashboard = ({ loggedUser, projectData }) => {
 
@@ -138,9 +134,9 @@ const Dashboard = ({ loggedUser, projectData }) => {
   useEffect(() => {
     console.log("Fetching summary...")
     fetchSummary()
-  }, [loggedUser, dateFilter, sd, ed])
+  }, [loggedUser, projectData, dateFilter, sd, ed])
 
-  summaryData.projects?.sort((a, b) => b.totalMinutes - a.totalMinutes)
+  const sortedSummaryData = summaryData.projects?.toSorted((a, b) => b.totalMinutes - a.totalMinutes)
 
   const pending = summaryData.projects?.filter(p => p.projectStatus === 'Pending')
 
@@ -228,7 +224,7 @@ const Dashboard = ({ loggedUser, projectData }) => {
 
           <div className='grid sm:grid-cols-2 xl:grid-cols-3 gap-5'>
 
-            {summaryData?.projects?.map((project, index) => (
+            {sortedSummaryData?.map((project, index) => (
 
               <div className='bg-white shadow-xl rounded-box p-4' key={index}>
                 <p>Project Name : <b>{project?.projectName}</b></p>

@@ -13,8 +13,6 @@ const CreateTimeEntry = ({ projectData, loggedUser }) => {
     const [endTime, setEndTime] = useState('');
     const navigate = useNavigate()
 
-    const today = new Date().toISOString().split('T')[0];
-
     const handleSubmit = async (e) => {
         e.preventDefault()
 

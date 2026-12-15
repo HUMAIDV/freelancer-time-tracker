@@ -14,6 +14,7 @@ import Sidebar from './Components/Sidebar'
 import Login from './Components/Login'
 import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
+import ProtectedRoute from './Components/ProtectedRoute'
 
 const App = () => {
 
@@ -26,7 +27,7 @@ const App = () => {
   const createUser = async () => {
     if (!user) return;
     try {
-      
+
       const { data } = await axios.post('http://localhost:5000/api/users', {
         id: user.id,
         email: user.email,
@@ -35,7 +36,7 @@ const App = () => {
         picture: user.picture
       });
       setLoggedUser(data.user)
-      
+
     } catch (error) {
       console.log("Error creating user : ", error)
     }
@@ -83,26 +84,30 @@ const App = () => {
 
   return (
     <div>
-      {user ? (
-        <BrowserRouter>
-          <ToastContainer position="top-right" autoClose={2000} />
-          <Navbar />
-          <Sidebar loggedUser={loggedUser} />
-          <div className='md:mt-25'>
-            <Routes>
-
+      <BrowserRouter>
+        {user ? (
+          <>
+        <ToastContainer position="top-right" autoClose={2000} />
+        <Navbar />
+        <Sidebar loggedUser={loggedUser} />
+        <div className='md:mt-25'>
+          <Routes>
+            <Route element={<ProtectedRoute user={user} />}>
               <Route path='/' element={<Dashboard loggedUser={loggedUser} summaryData={summaryData} projectData={projectData} />} />
               <Route path='/create-project' element={<CreateProject fetchProjects={fetchProjects} loggedUser={loggedUser} />} />
               <Route path='/create-time-entry' element={<CreateTimeEntry projectData={projectData} loggedUser={loggedUser} />} />
               <Route path='/projects' element={<Projects fetchProjects={fetchProjects} projectData={projectData} setProjectData={setProjectData} />} />
               <Route path='/time-entries' element={<TimeEntries projectData={projectData} loggedUser={loggedUser} />} />
 
-            </Routes>
-          </div>
-        </BrowserRouter>
-      ) : (
-        <Login />
-      )}
+            </Route>
+
+          </Routes>
+        </div>
+          </>
+          ):(
+            <Login />
+          )}
+      </BrowserRouter>
 
     </div>
   )
