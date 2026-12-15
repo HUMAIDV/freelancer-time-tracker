@@ -10,7 +10,6 @@ import { toast } from 'react-toastify';
 
 const Projects = ({ fetchProjects, projectData, setProjectData }) => {
 
-
   const [name, setName] = useState('')
   const [desc, setDesc] = useState('')
   const [client, setClient] = useState('')
@@ -137,92 +136,96 @@ const Projects = ({ fetchProjects, projectData, setProjectData }) => {
         </>
 
       ) : (
-        <p className='w-full text-center mt-10'>Data not available</p>
+        < p className='w-full text-center mt-10'>Data not available</p>
+      )
+      }
+      {
+        showDelete && (
+          <div className="fixed inset-0 z-50 flex items-center justify-center">
+            <div
+              className="absolute inset-0 bg-black/50 backdrop-blur-sm"
+              onClick={() => setShowDelete(null)}
+            />
 
-      )}
-      {showDelete && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center">
-          <div
-            className="absolute inset-0 bg-black/50 backdrop-blur-sm"
-            onClick={() => setShowDelete(null)}
-          />
+            <div className="relative z-10 w-full max-w-md scale-100 rounded-xl bg-white p-6 shadow-xl transition-all dark:bg-neutral-800">
+              <h3 className="text-xl font-bold text-gray-900 dark:text-white">
+                Confirm Deletion
+              </h3>
 
-          <div className="relative z-10 w-full max-w-md scale-100 rounded-xl bg-white p-6 shadow-xl transition-all dark:bg-neutral-800">
-            <h3 className="text-xl font-bold text-gray-900 dark:text-white">
-              Confirm Deletion
-            </h3>
+              <p className="my-4 text-sm text-gray-500 dark:text-gray-400">
+                Are you sure you want to delete {showDelete.name}? This action cannot be undone.
+              </p>
 
-            <p className="my-4 text-sm text-gray-500 dark:text-gray-400">
-              Are you sure you want to delete {showDelete.name}? This action cannot be undone.
-            </p>
+              <div className="mt-6 flex justify-end gap-3">
+                <button
+                  type="button"
+                  className="rounded-lg bg-gray-100 px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-200 dark:bg-neutral-700 dark:text-gray-200 dark:hover:bg-neutral-600"
+                  onClick={() => setShowDelete(false)}
+                >
+                  Cancel
+                </button>
 
-            <div className="mt-6 flex justify-end gap-3">
-              <button
-                type="button"
-                className="rounded-lg bg-gray-100 px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-200 dark:bg-neutral-700 dark:text-gray-200 dark:hover:bg-neutral-600"
-                onClick={() => setShowDelete(false)}
-              >
-                Cancel
-              </button>
-
-              <button
-                type="button"
-                className="rounded-lg bg-red-600 px-4 py-2 text-sm font-medium text-white hover:bg-red-700 active:bg-red-800"
-                onClick={() => {
-                  handleDelete(showDelete._id);
-                }}
-              >
-                Delete
-              </button>
+                <button
+                  type="button"
+                  className="rounded-lg bg-red-600 px-4 py-2 text-sm font-medium text-white hover:bg-red-700 active:bg-red-800"
+                  onClick={() => {
+                    handleDelete(showDelete._id);
+                  }}
+                >
+                  Delete
+                </button>
+              </div>
             </div>
           </div>
-        </div>
-      )}
-      {showEdit && (
+        )
+      }
+      {
+        showEdit && (
 
-        <div className="fixed inset-0 z-50 flex items-center justify-center">
-          <div
-            className="absolute inset-0 bg-black/50 backdrop-blur-sm"
-            onClick={() => setShowEdit(null)}
-          />
+          <div className="fixed inset-0 z-50 flex items-center justify-center">
+            <div
+              className="absolute inset-0 bg-black/50 backdrop-blur-sm"
+              onClick={() => setShowEdit(null)}
+            />
 
-          <div className="relative z-10 w-full max-w-fit scale-100 rounded-xl bg-white p-6 shadow-xl transition-all dark:bg-neutral-800">
-            <form action="" onSubmit={(e) => {
-              handleUpdate(e, showEdit._id);
-            }}>
+            <div className="relative z-10 w-full max-w-fit scale-100 rounded-xl bg-white p-6 shadow-xl transition-all dark:bg-neutral-800">
+              <form action="" onSubmit={(e) => {
+                handleUpdate(e, showEdit._id);
+              }}>
 
-              <h1 className="font-bold my-2">Edit Project</h1>
-              <fieldset className="fieldset bg-white border-base-300 shadow-xl rounded-box w-md border p-4">
+                <h1 className="font-bold my-2">Edit Project</h1>
+                <fieldset className="fieldset bg-white border-base-300 shadow-xl rounded-box w-md border p-4">
 
-                <label className="label">Name</label>
-                <input type="text" className="input" placeholder="Your project name" value={name} onChange={(e) => { setName(e.target.value) }} required />
+                  <label className="label">Name</label>
+                  <input type="text" className="input" placeholder="Your project name" value={name} onChange={(e) => { setName(e.target.value) }} required />
 
-                <label className="label">Description</label>
-                <textarea name="" id="" className="input min-h-33 p-3 text-wrap" placeholder="Description..." value={desc} onChange={(e) => { setDesc(e.target.value) }} required></textarea>
+                  <label className="label">Description</label>
+                  <textarea name="" id="" className="input min-h-33 p-3 text-wrap" placeholder="Description..." value={desc} onChange={(e) => { setDesc(e.target.value) }} required></textarea>
 
-                <label className="label">Client</label>
-                <input type="text" className="input" placeholder="Client name" value={client} onChange={(e) => { setClient(e.target.value) }} required />
+                  <label className="label">Client</label>
+                  <input type="text" className="input" placeholder="Client name" value={client} onChange={(e) => { setClient(e.target.value) }} required />
 
-                <div className="flex w-full gap-3">
-                  <button
-                    type="button"
-                    className="btn btn-sm sm:btn-sm md:btn-md lg:btn-lg mt-3 btn-soft w-50 text-gray-700"
-                    // className="w-50 rounded-lg bg-gray-100 px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-200 dark:bg-neutral-700 dark:text-gray-200 dark:hover:bg-neutral-600"
-                    onClick={() => setShowEdit(false)}
-                  >
-                    Cancel
-                  </button>
+                  <div className="flex w-full gap-3">
+                    <button
+                      type="button"
+                      className="btn btn-sm sm:btn-sm md:btn-md lg:btn-lg mt-3 btn-soft w-50 text-gray-700"
+                      // className="w-50 rounded-lg bg-gray-100 px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-200 dark:bg-neutral-700 dark:text-gray-200 dark:hover:bg-neutral-600"
+                      onClick={() => setShowEdit(false)}
+                    >
+                      Cancel
+                    </button>
 
-                  <button type='Submit' className="btn btn-sm sm:btn-sm md:btn-md lg:btn-lg mt-3 btn-soft btn-primary w-50">Update</button>
-                </div>
-              </fieldset>
-            </form>
+                    <button type='Submit' className="btn btn-sm sm:btn-sm md:btn-md lg:btn-lg mt-3 btn-soft btn-primary w-50">Update</button>
+                  </div>
+                </fieldset>
+              </form>
 
+            </div>
           </div>
-        </div>
-      )}
+        )
+      }
 
-    </div>
+    </div >
 
   )
 }

@@ -9,17 +9,21 @@ import { toast } from 'react-toastify';
 
 const TimeEntries = ({ projectData, loggedUser }) => {
 
+  const [loading, setLoading] = useState(false)
+
   const [timeEntriesData, setTimeEntriesData] = useState([])
   const [showDelete, setShowDelete] = useState(null)
-
 
   const fetchTimeEntries = async () => {
     if (!loggedUser._id) return;
     try {
+      setLoading(true)
       const { data } = await axios.get(`${import.meta.env.VITE_API_URL}/api/time-entries/${loggedUser._id}`)
       setTimeEntriesData(data.TimeEntries)
     } catch (error) {
       console.log("Error fetching time entries : ", error)
+    } finally{
+      setLoading(false)
     }
   }
   useEffect(() => {
@@ -33,8 +37,8 @@ const TimeEntries = ({ projectData, loggedUser }) => {
       await fetchTimeEntries();
 
       setShowDelete(null);
-            toast.success("Time-entry Deleted")
-      
+      toast.success("Time-entry Deleted")
+
     } catch (error) {
       console.error('Error deleting time entry:', error);
       alert('Failed to delete the time entry. Please try again.');
@@ -55,7 +59,7 @@ const TimeEntries = ({ projectData, loggedUser }) => {
 
   return (
     <div className='m-3 md:ml-85'>
-      {timeEntriesData.length > 0 ? (
+      {(!loading && timeEntriesData.length > 0) ? (
         <>
           <h1 className='font-bold my-2'>All Time-entries</h1>
 
@@ -102,8 +106,14 @@ const TimeEntries = ({ projectData, loggedUser }) => {
 
           </div>
         </>) : (
-        <p className='w-full text-center mt-10'>Data not available</p>
-
+        <>
+          {loading && (
+            <p className='w-full text-center mt-10'>Loading...</p>
+          )}
+          {timeEntriesData.totalProjects < 1 && (
+            < p className='w-full text-center mt-10'>Data not available</p>
+          )}
+        </>
       )}
       {showDelete && (
         <div className="fixed inset-0 z-50 flex items-center justify-center">

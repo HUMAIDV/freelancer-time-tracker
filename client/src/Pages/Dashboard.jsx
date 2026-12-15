@@ -4,12 +4,13 @@ import axios from 'axios';
 
 const Dashboard = ({ loggedUser, projectData }) => {
 
+  const [loading, setLoading] = useState(false)
+
   const [summaryData, setSummaryData] = useState([])
   const [dateFilter, setDateFilter] = useState('all')
   const [showCustom, setShowCustom] = useState(false)
   const [sd, setSD] = useState('')
   const [ed, setED] = useState('')
-
 
   const getDateRange = (filter) => {
     const today = new Date();
@@ -52,6 +53,7 @@ const Dashboard = ({ loggedUser, projectData }) => {
     try {
       const { startDate, endDate } = getDateRange(dateFilter);
       if (!startDate || !endDate) return;
+      setLoading(true);
       const { data } = await axios.get(`${import.meta.env.VITE_API_URL}/api/report`, {
         params: {
           userId: loggedUser._id,
@@ -62,6 +64,8 @@ const Dashboard = ({ loggedUser, projectData }) => {
       setSummaryData(data);
     } catch (error) {
       console.log("Error", error)
+    } finally {
+      setLoading(false)
     }
   }
 
@@ -185,7 +189,8 @@ const Dashboard = ({ loggedUser, projectData }) => {
         )}
 
       </form>
-      {summaryData.totalProjects > 0 ? (
+
+      {(!loading && summaryData.totalProjects > 0) ? (
 
         <div className='flex flex-col gap-5'>
           <div className='mt-5 flex justify-between flex-wrap gap-5'>
@@ -203,8 +208,8 @@ const Dashboard = ({ loggedUser, projectData }) => {
               <p className='font-bold'>Total Projects</p>
               <div className='flex -my-5 justify-between w-full'>
                 <div id="left" className='flex flex-col justify-end max-h-43 gap-3'>
-                  <p className='text-lg bg-yellow-200 p-2 px-4 rounded-lg'>Pending : {pending.length}</p>
-                  <p className='text-lg bg-green-200 p-2 px-4 rounded-lg'>Completed : {completed.length}</p>
+                  <p className='text-lg bg-yellow-200 p-2 px-4 rounded-lg'>Pending : {pending?.length}</p>
+                  <p className='text-lg bg-green-200 p-2 px-4 rounded-lg'>Completed : {completed?.length}</p>
 
                 </div>
                 <div id="right" className='mx-5 mb-5'>
@@ -236,11 +241,19 @@ const Dashboard = ({ loggedUser, projectData }) => {
 
         </div>
       ) : (
-        <p className='w-full text-center mt-10'>Data not available</p>
-      )}
+        <>
+        {loading && (
+          <p className='w-full text-center mt-10'>Loading...</p>
+        )}  
+        {summaryData.totalProjects < 1 && (
+          < p className='w-full text-center mt-10'>Data not available</p>
+        )}
+        </>
+  )
+}
 
 
-    </div>
+    </div >
   )
 }
 
