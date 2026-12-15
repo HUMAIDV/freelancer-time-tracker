@@ -130,7 +130,6 @@ npm run dev
 
 ## Future Improvements
 
-- Timer-based automatic time tracking.
 - Advanced productivity analytics.
 - Improved report filtering.
 - Additional dashboard visualizations.
